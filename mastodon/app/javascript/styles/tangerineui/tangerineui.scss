@@ -36,7 +36,7 @@
 
 /* 📄 Meta */
 :root {
-    --version: "v3.0.0-beta.7";
+    --version: "v3.0.0-beta.8";
 
     --variant-name: "Tangerine";
     --variant-emoji: "\1F34A\00A0";
@@ -204,6 +204,8 @@
     --color-border-column: var(--color-lines);
     --shadow-strength-primary: 12%;
     --color-shadow-primary: color-mix(in srgb, #000000 var(--shadow-strength-primary), transparent);
+    --tng-scrim-strength: 40%;
+    --color-bg-overlay: color-mix(in srgb, #000000 var(--tng-scrim-strength), transparent);
     --overlay-icon-shadow: drop-shadow(0 0 8px var(--color-shadow-primary));
     --color-graph-primary-stroke: var(--color-accent);
     --color-graph-primary-fill: var(--color-content-bg-focus);
@@ -226,6 +228,11 @@
         --color-bg-warning-base: #7a4d00;
         --color-bg-success-base: #0a6e38;
         --shadow-strength-primary: 45%;
+        --tng-scrim-strength: 70%;
+}
+:root:root:is([data-color-scheme="dark"], :not([data-color-scheme])):is([data-theme-color], :has([class*="_comp_columns_area_"], .form-container, .admin-wrapper > .content-wrapper:last-child)) {
+    --shadow-strength-primary: 45%;
+    --tng-scrim-strength: 70%;
 }
 
 /* ♿ High-contrast mode (OS prefers-contrast + Mastodon data-contrast) */
@@ -7744,27 +7751,8 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .saf
 }
 
 /* 📝 Floating composer (5.0) */
-@property --tng-composer-open {
-    syntax: '<number>';
-    inherits: true;
-    initial-value: 0;
-}
-@property --tng-composer-height {
-    syntax: '<length>';
-    inherits: true;
-    initial-value: 0px;
-}
-@property --tng-composer-modal {
-    syntax: '<number>';
-    inherits: true;
-    initial-value: 0;
-}
 @media (min-width: 760px) {
-    .app-body [class*="_feat_compose_trigger__root"] {
-        padding-bottom: 16px;
-    }
-    .app-body [class*="_feat_compose_trigger__composer"],
-    .app-body [class*="_comp_columns_area__main"]::after {
+    .app-body [class*="_feat_compose_trigger__composer"] {
         margin-inline: 28px;
         max-height: calc(100vh - 48px);
         border: 1px solid var(--color-lines);
@@ -7785,48 +7773,9 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .saf
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
     }
-    html {
-        --tng-composer-height: var(--current-composer-height, 0px);
-        transition:
-            --tng-composer-open 220ms cubic-bezier(0.4, 0, 1, 1),
-            --tng-composer-height 0s 220ms,
-            --tng-composer-modal 0s 220ms;
-    }
-    html:has([class*="_feat_compose_trigger__showing"], [class*="_feat_compose_trigger__minimized"]) {
-        --tng-composer-modal: 1;
-    }
-    html:has([class*="_feat_compose_trigger__composer"]) {
-        --tng-composer-open: 1;
-        transition: none;
-    }
-    html:has([class*="_feat_compose_trigger__composerMinimized"]) {
-        --tng-composer-height: calc(var(--current-composer-height, 0px) + 16px);
-    }
-    .app-body [class*="_comp_columns_area__main"]::after {
-        --tng-ghost-height: max(0px, var(--tng-composer-height) - 16px);
-        content: "";
-        position: sticky;
-        bottom: 16px;
-        z-index: 200;
-        flex: none;
-        box-sizing: border-box;
-        height: var(--tng-ghost-height);
-        margin-top: calc(var(--tng-ghost-height) * -1);
-        pointer-events: none;
-        opacity: calc(var(--tng-composer-open) * (1 - var(--tng-composer-modal)));
-        translate: 0 calc((1 - var(--tng-composer-open)) * 32px);
-        scale: calc(0.96 + var(--tng-composer-open) * 0.04);
-        transform-origin: bottom center;
-        filter: blur(calc((1 - var(--tng-composer-open)) * 2px));
-    }
-    html:has([class*="_feat_compose_trigger__composer"]) .app-body [class*="_comp_columns_area__main"]::after {
-        visibility: hidden;
-    }
 }
-@media (min-width: 760px) and (prefers-reduced-motion: reduce) {
-    html {
-        transition: none;
-    }
+.app-body [class*="_feat_compose_trigger__composer"][data-fullscreen="false"]:has(> [class*="_feat_compose_trigger__composeForm"]) {
+    transform-origin: 100% 150%;
 }
 .app-body [class*="_feat_compose__header"] {
     position: relative;
@@ -8029,6 +7978,9 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body :is(
 .app-body :is([class*="_comp_button_redesign__base"], [class*="_comp_button__base"]) .loading-indicator .circular-progress {
     width: 16px;
     height: 16px;
+    color: inherit;
+}
+.app-body [class*="_comp_button__base"] > [class*="_comp_button__loading"] {
     color: inherit;
 }
 .app-body [data-color-scheme] :is([class*="_comp_button_redesign__contrastOnMedia"], [class*="_comp_button__onMedia"], [class*="_comp_button__media"]):not(:is([class*="_comp_button_redesign__accent"], [class*="_comp_button__accent"]), :is([class*="_comp_button_redesign__destructive"], [class*="_comp_button__destructive"])) {
