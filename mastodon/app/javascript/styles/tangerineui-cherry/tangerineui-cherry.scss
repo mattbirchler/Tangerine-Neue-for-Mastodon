@@ -7973,6 +7973,9 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body :is(
     height: 16px;
     color: inherit;
 }
+.app-body [class*="_comp_button__base"] > [class*="_comp_button__loading"] {
+    color: inherit;
+}
 .app-body [data-color-scheme] :is([class*="_comp_button_redesign__contrastOnMedia"], [class*="_comp_button__onMedia"], [class*="_comp_button__media"]):not(:is([class*="_comp_button_redesign__accent"], [class*="_comp_button__accent"]), :is([class*="_comp_button_redesign__destructive"], [class*="_comp_button__destructive"])) {
     --bg: rgb(0 0 0 / .5);
     --bg-hover: rgb(0 0 0 / .65);
