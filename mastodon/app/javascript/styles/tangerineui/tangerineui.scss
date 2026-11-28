@@ -204,6 +204,8 @@
     --color-border-column: var(--color-lines);
     --shadow-strength-primary: 12%;
     --color-shadow-primary: color-mix(in srgb, #000000 var(--shadow-strength-primary), transparent);
+    --tng-scrim-strength: 40%;
+    --color-bg-overlay: color-mix(in srgb, #000000 var(--tng-scrim-strength), transparent);
     --overlay-icon-shadow: drop-shadow(0 0 8px var(--color-shadow-primary));
     --color-graph-primary-stroke: var(--color-accent);
     --color-graph-primary-fill: var(--color-content-bg-focus);
@@ -226,6 +228,7 @@
         --color-bg-warning-base: #7a4d00;
         --color-bg-success-base: #0a6e38;
         --shadow-strength-primary: 45%;
+        --tng-scrim-strength: 70%;
 }
 
 /* ♿ High-contrast mode (OS prefers-contrast + Mastodon data-contrast) */
