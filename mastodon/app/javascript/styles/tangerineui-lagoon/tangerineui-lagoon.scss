@@ -230,6 +230,10 @@
         --shadow-strength-primary: 45%;
         --tng-scrim-strength: 70%;
 }
+:root:root:is([data-color-scheme="dark"], :not([data-color-scheme])):is([data-theme-color], :has([class*="_comp_columns_area_"], .form-container, .admin-wrapper > .content-wrapper:last-child)) {
+    --shadow-strength-primary: 45%;
+    --tng-scrim-strength: 70%;
+}
 
 /* ♿ High-contrast mode (OS prefers-contrast + Mastodon data-contrast) */
 @media (prefers-contrast: more) {
