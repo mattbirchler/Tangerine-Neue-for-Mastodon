@@ -3988,6 +3988,10 @@ div[tabindex="-1"] + div[tabindex="-1"] > .status__wrapper > .status-reply.statu
     min-height: unset;
     width: auto;
 }
+.app-body [class*="_comp_status_attachments__galleryWrapperAspectForce"][class*="_comp_status_attachments__galleryWrapperAspectForce"] {
+    width: min(100%, calc(450px * (var(--aspect-ratio))));
+    max-height: 450px;
+}
 .app-body .status--in-thread .more-from-author {
     margin-inline-start: 0;
 }
