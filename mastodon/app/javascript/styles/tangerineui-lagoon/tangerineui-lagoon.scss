@@ -36,7 +36,7 @@
 
 /* 📄 Meta */
 :root {
-    --version: "v3.0.0-beta.8";
+    --version: "v3.0.0-beta.9";
 
     --variant-name: "Lagoon";
     --variant-emoji: "\1F420\00A0";
@@ -3988,6 +3988,10 @@ div[tabindex="-1"] + div[tabindex="-1"] > .status__wrapper > .status-reply.statu
     min-height: unset;
     width: auto;
 }
+.app-body [class*="_comp_status_attachments__galleryWrapperAspectForce"][class*="_comp_status_attachments__galleryWrapperAspectForce"] {
+    width: min(100%, calc(450px * (var(--aspect-ratio))));
+    max-height: 450px;
+}
 .app-body .status--in-thread .more-from-author {
     margin-inline-start: 0;
 }
@@ -7738,6 +7742,14 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .saf
     from { scale: 0.3; }
     to   { scale: 1; }
 }
+.app-body .icon-button[class*="_comp_account_header__fieldOverflowButton"] {
+    padding: 0 2px;
+    border-radius: 6px;
+}
+.app-body .icon-button[class*="_comp_account_header__fieldOverflowButton"] > svg {
+    width: 16px;
+    height: 12px;
+}
 .app-body :is([class*="_feat_compose__root"], [class*="_comp_account_header__buttons"]) :is([class*="_comp_button_redesign__neutral"], [class*="_comp_button__neutral"]):is([class*="_comp_button_redesign__tonal"], [class*="_comp_button__tonal"]) {
     --bg: var(--color-accent-bg);
     --fg: var(--color-accent);
@@ -7792,6 +7804,53 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .saf
 }
 .app-body [class*="_feat_compose__header"] > h2 + * {
     margin-inline-start: auto;
+}
+.app-body [class*="_feat_compose_trigger__composerMinimized"] {
+    inset-inline-end: 20px;
+    inset-block-end: 20px;
+    width: auto;
+    min-width: 200px;
+    max-width: min(320px, calc(100vw - 40px));
+    max-height: none;
+    margin: 0;
+    padding: 6px 8px 6px 20px;
+    border: 1px solid var(--color-lines);
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--color-content-bg), transparent 8%);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    backdrop-filter: blur(24px) saturate(1.4);
+    box-shadow:
+        0 1px 2px rgb(0 0 0 / 0.08),
+        0 8px 24px -6px rgb(0 0 0 / 0.22);
+    transition: border-color .2s, box-shadow .2s, translate .2s;
+}
+.app-body [class*="_feat_compose_trigger__composerMinimized"]:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-lines));
+    box-shadow:
+        0 1px 2px rgb(0 0 0 / 0.08),
+        0 12px 28px -6px rgb(0 0 0 / 0.26);
+    translate: 0 -1px;
+}
+.app-body [class*="_feat_compose_trigger__composerMinimized"] [class*="_feat_compose__header"] {
+    gap: 2px;
+}
+.app-body [class*="_feat_compose_trigger__composerMinimized"] [class*="_feat_compose__header"] > h2 {
+    position: static;
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-inline-end: 12px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+@media (prefers-reduced-motion: reduce) {
+    .app-body [class*="_feat_compose_trigger__composerMinimized"] {
+        transition: none;
+    }
+    .app-body [class*="_feat_compose_trigger__composerMinimized"]:hover {
+        translate: none;
+    }
 }
 .app-body [class*="_feat_compose__counter"] {
     font-family: inherit;
