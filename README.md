@@ -25,10 +25,10 @@ Currently maintained by [@matt_birchler@mastodon.social](https://mastodon.social
 4. [**Installation for Mastodon instance admins**](#4-installation-for-mastodon-admins)  
       4.a [Install as an optional theme on your instance \[Recommended\]](#4a-install-tangerine-neue-as-an-optional-theme-on-your-instance-recommended)  
       4.b [Install as the only theme on your instance](#4b-install-tangerine-neue-as-the-only-theme-on-your-instance)
-6. [**Installation for regular users**](#5-installation-for-regular-users-non-mastodon-admins)
-7. [**Accessibility**](#6-accessibility)
-8. [**Development**](#7-development)
-9. [**Credits**](#8-credits)
+5. [**Installation for regular users**](#5-installation-for-regular-users-non-mastodon-admins)
+6. [**Accessibility**](#6-accessibility)
+7. [**Development**](#7-development)
+8. [**Credits**](#8-credits)
   
 ## 2. Overview
 
@@ -84,8 +84,8 @@ The rocket flies!
 
 
 <br>🌚 **Dark mode**  
-Tangerine Neue automatically switches from light to dark mode based on your system or browser preference.[^1]
-[^1]: Tangerine Neue uses the [`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme) CSS media feature to detect if you have requested a light or dark theme through an operating system setting or a user agent setting.
+Tangerine Neue follows the color scheme you choose in Mastodon's Appearance settings: light, dark, or automatic.[^1]
+[^1]: With the automatic setting, Mastodon follows the light or dark preference of your operating system or browser, and so does Tangerine Neue.
   
 💬 **Distinct look for DMs**  
 It can be easy to mistake a DM for a regular post on Mastodon. Tangerine Neue gives DMs a specific look, so they stand out in your timeline, and you don't make any embarrassing mistakes.
@@ -160,20 +160,24 @@ This is a list of known Mastodon instances on which Tangerine UI has been instal
 | [m.heine.xyz](https://m.heine.xyz)                         | 1+             | an optional theme   | Yes (Tangerine variant) |
 
 ## 3. Compatibility
-Which theme to use depends on your Mastodon version:
+**The short version:** if your server runs Mastodon 4.6 or newer, use the [latest release](https://github.com/mattbirchler/Tangerine-Neue-for-Mastodon/releases/latest) of Tangerine Neue. The same files work on Mastodon 4.6, 4.7 and 5.0, so there is nothing to change when your server upgrades.
 
-| Mastodon version          | Compatible? | Notes                                                                                                        |
-| ------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------ |
-| **5.0._x_**               | Yes         | [**Tangerine Neue**](https://github.com/mattbirchler/Tangerine-Neue-for-Mastodon/releases/latest) 3.0 or later[^4], fully supported. The same CSS files work on 4.6, 4.7 and 5.0, so you do not need a separate copy. |
-| **4.7._x_**               | Yes         | [**Tangerine Neue**](https://github.com/mattbirchler/Tangerine-Neue-for-Mastodon/releases/latest)[^3][^4], fully supported |
-| **4.6._x_**               | Yes         | [**Tangerine Neue**](https://github.com/mattbirchler/Tangerine-Neue-for-Mastodon/releases/latest), fully supported |
-| **4.5._x_**               | No          | Use [**Tangerine UI for Mastodon**](https://github.com/nileane/TangerineUI-for-Mastodon), the original theme, until you can upgrade to 4.6+ |
-| **4.3._x_ – 4.4._x_**     | No          | Not supported by any version of the theme                                                                     |
-| **4.1._x_ – 4.2._x_**     | No          | Use [**Tangerine UI Legacy** (v1.9)](https://github.com/nileane/TangerineUI-for-Mastodon/tree/legacy) only[^5][^6] |
-| **4.0._x_ and older**     | No          | Not supported by any version of the theme                                                                     |
+Not sure which version your server runs? It is shown at the bottom of the sidebar in Mastodon's web interface (for example "Mastodon v5.0.0").
+
+| Your Mastodon version     | What to use                                                                                                                 | Notes |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----- |
+| **5.0._x_**               | [**Tangerine Neue 3.0 or later**](https://github.com/mattbirchler/Tangerine-Neue-for-Mastodon/releases/latest)              | Fully supported. Tangerine Neue 2._x_ was made before the 5.0 redesign and will look broken on it, so update to 3.0 or later before or right after your server upgrades. |
+| **4.7._x_**               | [**Tangerine Neue 3.0 or later**](https://github.com/mattbirchler/Tangerine-Neue-for-Mastodon/releases/latest)[^3]          | Fully supported. It looks the same as Tangerine Neue 2.6 on this version. |
+| **4.6._x_**               | [**Tangerine Neue 3.0 or later**](https://github.com/mattbirchler/Tangerine-Neue-for-Mastodon/releases/latest)              | Fully supported. It looks the same as Tangerine Neue 2.6 on this version. |
+| **4.5._x_**               | [**Tangerine UI for Mastodon**](https://github.com/nileane/TangerineUI-for-Mastodon), the original theme                     | Tangerine Neue does not support 4.5. Use the original until you can upgrade to 4.6 or newer. |
+| **4.3._x_ – 4.4._x_**     | Nothing                                                                                                                     | Not supported by any version of the theme. |
+| **4.1._x_ – 4.2._x_**     | [**Tangerine UI Legacy** (v1.9)](https://github.com/nileane/TangerineUI-for-Mastodon/tree/legacy)[^5][^6]                    | Not supported by Tangerine Neue. |
+| **4.0._x_ and older**     | Nothing                                                                                                                     | Not supported by any version of the theme. |
+
+Nightly, alpha and beta builds of Mastodon are not officially supported.[^4]
 
 [^3]: Tangerine Neue (v2._x_) is also compatible with instances running a version of **Glitch-soc** based on the current stable release of Mastodon, as long as it is [installed as a vanilla theme](#4-installation-for-mastodon-admins) on these instances.
-[^4]: Instances running on nightly/alpha/beta builds of Mastodon are not officially supported. If you do use Tangerine Neue with an unstable version of Mastodon, feel free to [report](https://github.com/mattbirchler/Tangerine-Neue-for-Mastodon/issues) UI issues as they appear. As a general rule, since the maintainer is on mastodon.social, it will tend to get updated to run whatever that instance is currently running.
+[^4]: If you do use Tangerine Neue with an unstable version of Mastodon, feel free to [report](https://github.com/mattbirchler/Tangerine-Neue-for-Mastodon/issues) UI issues as they appear. As a general rule, since the maintainer is on mastodon.social, it will tend to get updated to run whatever that instance is currently running.
 [^5]: The advanced web interface (multi-column layout) is not supported by Tangerine UI Legacy (v1.9) and will fall back to Mastodon's default appearance if enabled.
 [^6]: The Cherry variant is not available with Tangerine UI Legacy (v1.9).
 
@@ -251,7 +255,7 @@ As an admin, you should also now be able to set Tangerine Neue as the default th
 ```sh
 git clone https://github.com/mattbirchler/Tangerine-Neue-for-Mastodon.git ./TangerineUI
 cd TangerineUI
-git checkout $(git describe --tags $(git rev-list --tags --max-count=1))
+git checkout $(git tag --sort=-v:refname | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1)
 ```
 
 2. **Copy** the files from `mastodon/app/javascript/styles/` in the Tangerine Neue repository to your Mastodon themes directory `app/javascript/styles/`:
@@ -308,7 +312,7 @@ Tangerine Neue does not yet support Glitch-soc's features and layout, but it can
 ```sh
 git clone https://github.com/mattbirchler/Tangerine-Neue-for-Mastodon.git ./TangerineUI
 cd TangerineUI
-git checkout $(git describe --tags $(git rev-list --tags --max-count=1))
+git checkout $(git tag --sort=-v:refname | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1)
 ```
 
 2. **Copy the files** from `mastodon/app/javascript/styles/` [in this repository](https://github.com/mattbirchler/Tangerine-Neue-for-Mastodon/tree/main/mastodon/app/javascript/styles/) to your Mastodon themes directory `app/javascript/styles/`:
@@ -384,7 +388,7 @@ The five `TangerineUI*.css` files (and their `.scss` installation copies under `
 - `src/template.css` - the shared theme; per-variant values appear as `{{placeholders}}`.
 - `src/variants.mjs` - each variant's palette, logo, high-contrast brand colors, and meta.
 
-After editing either, run `node src/build.mjs` (no dependencies, just Node) to regenerate all ten files, then commit them. CI runs the build and fails if the committed output is out of date.
+After editing either, run `node src/build.mjs` (no dependencies, just Node) to regenerate them, then commit the result. CI runs the build and fails if the committed output is out of date.
 
 ## 8. Credits
 The logo for Tangerine UI was originally designed by [Younis @younishd](https://younishd.fr). 🍊!
