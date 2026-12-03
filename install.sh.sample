@@ -67,11 +67,11 @@ fi
 # --- STEP 1: Update Tangerine UI repo
 cd "$TANGERINEUI" || { echo "Tangerine UI repository directory not found: $TANGERINEUI" >&2; exit 1; }
 
-# Use the latest release tag unless --main is provided, in which case use the main branch.
+# Use the latest stable release tag (pre-releases such as 3.1.0-beta.1 are skipped) unless --main is provided, in which case use the main branch.
 if [ "$MAIN_BRANCH" = true ]; then
     git fetch && git checkout main && git pull || { echo "Failed to pull latest changes from the Tangerine UI repository" >&2; exit 1; }
 else
-    git fetch && git checkout $(git describe --tags $(git rev-list --tags --max-count=1)) || { echo "Failed to pull latest changes from the Tangerine UI repository" >&2; exit 1; }
+    git fetch --tags && git checkout "$(git tag --sort=-v:refname | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1)" || { echo "Failed to pull latest changes from the Tangerine UI repository" >&2; exit 1; }
 fi
 
 # --- STEP 2: Copy styles
