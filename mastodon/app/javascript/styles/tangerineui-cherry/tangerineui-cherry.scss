@@ -36,7 +36,7 @@
 
 /* 📄 Meta */
 :root {
-    --version: "v3.0.0";
+    --version: "v3.0.1";
 
     --variant-name: "Cherry";
     --variant-emoji: "\1F352\00A0";
@@ -7415,6 +7415,24 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body [cla
 @media (prefers-reduced-motion: reduce) {
     .app-body .modal-root__modal:not(.media-modal) { animation: none; }
 }
+.app-body .modal-root__modal[class*="_feat_annual_report_index__modalWrapper"] {
+    outline: 0;
+}
+.app-body .icon-button[class*="_feat_annual_report_index__closeButton"],
+.app-body .icon-button[class*="_feat_annual_report_index__closeButton"]:is(:active, :focus, :hover) {
+    padding: var(--space-2, 8px);
+    border-radius: 100%;
+    background-color: var(--color-text-primary);
+    color: var(--color-bg-primary);
+}
+@media (width < 540px) {
+    .app-body .icon-button[class*="_feat_annual_report_index__closeButton"] {
+        padding: var(--space-1, 4px);
+    }
+}
+.app-body [class*="_feat_annual_report_index__wrapper"] [class*="_comp_status__root"] {
+    border-bottom-color: var(--color-border-primary);
+}
 .app-body .modal-root__container > [class*="_comp_modal_shell_redesign__modal"] {
     transform-origin: center;
     animation: t-modal-open 250ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -7929,42 +7947,42 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .saf
 .app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] {
     --header-height: 390px;
 }
-.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) {
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul:not([hidden])) {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: var(--space-half, 2px);
     margin-bottom: 0;
 }
-.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) > * {
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul:not([hidden])) > * {
     grid-column: 1 / -1;
 }
-.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) :is([class*="_feat_navigation_panel_mini_nav__root"], [class*="_feat_navigation_panel_mini_nav__list"]) {
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul:not([hidden])) :is([class*="_feat_navigation_panel_mini_nav__root"], [class*="_feat_navigation_panel_mini_nav__list"]) {
     display: contents;
 }
-.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) [class*="_feat_navigation_panel_mini_nav__list"] > li {
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul:not([hidden])) [class*="_feat_navigation_panel_mini_nav__list"] > li {
     order: 1;
     margin-bottom: var(--space-2, 8px);
 }
-.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) > button {
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul:not([hidden])) > button {
     order: 2;
     margin-bottom: var(--space-2, 8px);
 }
-.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) li:has(> a:is([href="/notifications"], [href="/conversations"])) {
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul:not([hidden])) li:has(> a:is([href="/notifications"], [href="/conversations"])) {
     grid-column: 1 / -1;
     order: 3;
     margin-bottom: var(--space-half, 2px);
 }
-.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) li:has(> a[href="/conversations"]) {
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul:not([hidden])) li:has(> a[href="/conversations"]) {
     order: 4;
 }
-.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) li > a:is([href="/notifications"], [href="/conversations"]) {
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul:not([hidden])) li > a:is([href="/notifications"], [href="/conversations"]) {
     justify-content: flex-start;
     column-gap: var(--space-2, 8px);
 }
-.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) li > a:is([href="/notifications"], [href="/conversations"])[aria-current="page"] {
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul:not([hidden])) li > a:is([href="/notifications"], [href="/conversations"])[aria-current="page"] {
     font-weight: bold;
 }
-.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) li > a:is([href="/notifications"], [href="/conversations"]) > .sr-only {
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul:not([hidden])) li > a:is([href="/notifications"], [href="/conversations"]) > .sr-only {
     position: static;
     flex: 1 1 auto;
     width: auto;
@@ -7975,7 +7993,7 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .saf
     clip-path: none;
     font-weight: 600;
 }
-.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) li > a:is([href="/notifications"], [href="/conversations"]) > [class*="_feat_navigation_panel_navigation_link__miniBadge"] {
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul:not([hidden])) li > a:is([href="/notifications"], [href="/conversations"]) > [class*="_feat_navigation_panel_navigation_link__miniBadge"] {
     position: static;
 }
 html:has(nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_feat_navigation_panel_mini_nav__list"] > li > a:is([href="/notifications"], [href="/conversations"]):hover) [class*="_comp_tooltip__tooltip"] {
