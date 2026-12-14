@@ -9,7 +9,7 @@
 
 /* 📄 Meta */
 :root {
-    --version: "v3.0.1";
+    --version: "v3.0.2";
 
     --variant-name: "Lagoon";
     --variant-emoji: "\1F420\00A0";
@@ -1295,8 +1295,12 @@ body.app-body  {
 html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .icon-star {
     background-image: var(--icon-heart-accent);
 }
-html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .notification-group--favourite .icon-star {
+html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .notification-group--favourite .icon-star,
+html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body button.icon-button.active .icon-star {
     background-image: var(--icon-heart-fill-accent);
+}
+html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .picture-in-picture__footer .active .icon-star + .icon-button__counter > .animated-number {
+    color: var(--color-accent);
 }
 .app-body .media-modal__overlay .icon-star {
     background-image: var(--icon-star-accent);
@@ -3385,7 +3389,7 @@ div[tabindex="-1"] + div[tabindex="-1"] > .status__wrapper > .status-reply.statu
 }
 .app-body
     :is(.status__action-bar, .detailed-status__action-bar, .picture-in-picture__footer)
-    .icon-button.star-icon.active
+    .icon-button.active
     > .icon-star {
         animation: bounce .4s ease-out !important;
 }
@@ -8429,7 +8433,7 @@ a:is(.active,
     .app-body:has(.search__input[value="tangerine ui"])::after {
         animation: none;
     }
-    .app-body :is(.status__action-bar, .detailed-status__action-bar, .picture-in-picture__footer) .icon-button.star-icon.active > .icon-star,
+    .app-body :is(.status__action-bar, .detailed-status__action-bar, .picture-in-picture__footer) .icon-button.active > .icon-star,
     .app-body :is(.status__action-bar, .detailed-status__action-bar, .picture-in-picture__footer) .icon-button.active > .icon-retweet,
     .app-body .status__action-bar .icon-button.bookmark-icon.active > .icon-bookmark,
     .app-body .detailed-status__action-bar .icon-button.bookmark-icon.active > .icon-bookmark {
